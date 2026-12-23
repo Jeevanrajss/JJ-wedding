@@ -1,0 +1,2232 @@
+/* ==========================================================================
+   Jeevan Raj SS & Janani Priya T — South Indian Wedding Web-Invite
+   Inspired by immersive scroll-driven temple & garden web-invitations
+   ========================================================================== */
+
+:root {
+  --gold: #d4a853;
+  --gold-light: #f3dc9f;
+  --gold-deep: #9e7328;
+  --ivory: #fdfaf3;
+  --ink: #241b14;
+  --ink-soft: #4e3f32;
+  --sage: #38432b;
+  --blush: #5b3237;
+  --glass: rgba(255, 252, 246, 0.88);
+  --glass-dark: rgba(24, 17, 12, 0.56);
+  --shadow-soft: 0 12px 40px rgba(20, 12, 6, 0.25);
+  --font-display: 'Cormorant Garamond', 'Noto Serif Tamil', Georgia, serif;
+  --font-script: 'Great Vibes', 'Cormorant Garamond', cursive;
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
+  --stage-max-w: 460px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  background: #140f0b;
+  color: var(--ivory);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: #140f0b;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  user-select: none;
+}
+
+body.lang-ta {
+  --font-display: 'Noto Serif Tamil', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Noto Sans Tamil', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+/* ---------- Desktop Ambient Backdrop (matches active scene) ---------- */
+.ambient-backdrop {
+  position: fixed;
+  inset: -40px;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(22px) saturate(1.12) brightness(0.45);
+  transform: translate3d(0, 0, 0);
+  contain: strict;
+  transition: background-image 0.45s ease;
+  pointer-events: none;
+  display: none;
+}
+
+@media (min-width: 541px) {
+  .ambient-backdrop {
+    display: block;
+  }
+}
+
+/* ---------- Centered 9:16 Story Stage ---------- */
+.invite-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 0 auto;
+  background: #1a120c;
+}
+
+@media (min-width: 541px) {
+  .invite-shell {
+    max-width: var(--stage-max-w);
+    box-shadow: 0 0 80px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(243, 220, 159, 0.16);
+  }
+}
+
+/* ---------- Persistent Floating HUD Controls ---------- */
+.hud-layer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--stage-max-w);
+  pointer-events: none;
+  z-index: 50;
+}
+
+.hud-top {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hud-bottom {
+  position: absolute;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 14px;
+  right: 14px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-bottom-center {
+  display: flex;
+  justify-content: center;
+}
+
+.hud-bottom-spacer {
+  width: 44px;
+  justify-self: end;
+}
+
+/* Top-Left J&J Wedding Monogram Logo Mark */
+.jj-logo-mark {
+  pointer-events: auto;
+  position: relative;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s ease;
+}
+
+.jj-logo-mark:hover {
+  transform: scale(1.06);
+}
+
+.jj-logo-mark:focus,
+.fab-btn:focus,
+.hud-pill-btn:focus,
+.lang-btn:focus {
+  outline: none;
+}
+
+.jj-logo-mark:focus-visible,
+.fab-btn:focus-visible,
+.hud-pill-btn:focus-visible,
+.lang-btn:focus-visible {
+  outline: 2px solid rgba(243, 220, 159, 0.85);
+  outline-offset: 2px;
+}
+
+.jj-crest-ring {
+  position: absolute;
+  inset: 1px;
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+
+.jj-monogram-text {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: #f7e6b7;
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.jj-amp {
+  font-family: var(--font-script);
+  font-size: 0.86rem;
+  color: #d4a853;
+  margin: 0 0.5px;
+}
+
+/* Language Pill Toggle (Top-Right) */
+.lang-toggle {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 253, 248, 0.94);
+  border-radius: 999px;
+  padding: 3px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(212, 168, 83, 0.35);
+}
+
+.lang-btn {
+  border: 0;
+  background: transparent;
+  color: #5c4938;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  letter-spacing: 0.02em;
+}
+
+.lang-btn.active {
+  background: linear-gradient(135deg, #e7bf67, #c49234);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(196, 146, 52, 0.45);
+}
+
+/* Schedule Quick Jump Pill (Bottom-Center) */
+.hud-pill-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  border: 1px solid rgba(243, 220, 159, 0.52);
+  background: rgba(24, 17, 11, 0.84);
+  color: #fdf8ee;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.hud-pill-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(28, 20, 13, 0.92);
+}
+
+/* Circular Floating Music Button (Bottom-Left) */
+.fab-btn {
+  pointer-events: auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  text-decoration: none;
+}
+
+.fab-btn:hover {
+  transform: scale(1.06);
+}
+
+.fab-music {
+  background: rgba(255, 253, 248, 0.94);
+  color: #2f2319;
+  position: relative;
+}
+
+.fab-music.playing::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(231, 191, 103, 0.85);
+  animation: pulseRing 1.8s infinite ease-out;
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.95); opacity: 0.9; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+
+.hud-music-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.music-hint-pill {
+  position: absolute;
+  bottom: 54px;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px);
+  border: 1px solid rgba(243, 220, 159, 0.55);
+  background: rgba(24, 16, 9, 0.9);
+  color: #fffaf0;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.music-hint-pill.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.hud-location-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 220, 159, 0.52);
+  background: rgba(24, 17, 11, 0.84);
+  color: #fffaf0;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.hud-location-pill:hover {
+  transform: translateY(-1px);
+  background: rgba(28, 20, 13, 0.9);
+}
+
+.fab-whatsapp {
+  background: #25d366;
+  color: #fff;
+}
+
+/* Scroll Progress Hairline */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--stage-max-w);
+  height: 3px;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+
+.scroll-progress-bar {
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+  background: linear-gradient(90deg, #f3dc9f, #d4a853, #f3dc9f);
+}
+
+/* ---------- Scroll Scenes ---------- */
+.scene {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  scroll-snap-align: start;
+}
+
+/* Taller interactive doorway transition */
+.scene-temple-entry {
+  min-height: 112dvh;
+}
+
+.scene-walkway {
+  min-height: 92dvh;
+}
+
+.scene-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.04);
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.scene.is-visible .scene-bg {
+  transform: scale(1);
+}
+
+/* Subtle vignette & contrast gradients for text legibility */
+.scene-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.vignette-top {
+  background: linear-gradient(
+    to bottom,
+    rgba(18, 12, 7, 0.48) 0%,
+    rgba(18, 12, 7, 0.12) 38%,
+    rgba(18, 12, 7, 0.0) 65%,
+    rgba(18, 12, 7, 0.42) 100%
+  );
+}
+
+.vignette-soft {
+  background: linear-gradient(
+    to bottom,
+    rgba(18, 12, 7, 0.25) 0%,
+    rgba(18, 12, 7, 0.08) 45%,
+    rgba(18, 12, 7, 0.25) 100%
+  );
+}
+
+.vignette-upper-card {
+  background: radial-gradient(
+    ellipse at 50% 24%,
+    rgba(255, 250, 240, 0.65) 0%,
+    rgba(255, 250, 240, 0.15) 45%,
+    transparent 75%
+  );
+}
+
+.vignette-dark-canopy {
+  background: linear-gradient(
+    to bottom,
+    rgba(12, 9, 18, 0.45) 0%,
+    rgba(12, 9, 18, 0.28) 42%,
+    rgba(12, 9, 18, 0.08) 72%,
+    rgba(12, 9, 18, 0.35) 100%
+  );
+}
+
+/* Floating Particle Canvas / Layer */
+.ambient-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.petal,
+.sparkle {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.petal {
+  width: 10px;
+  height: 14px;
+  border-radius: 60% 0 60% 0;
+  background: radial-gradient(circle at 30% 30%, #ffd54f, #f59e0b);
+  animation: floatPetal var(--dur, 9s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.petal.rose {
+  background: radial-gradient(circle at 30% 30%, #ffe4e8, #f48fb1);
+}
+
+.sparkle {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff5cc;
+  box-shadow: 0 0 10px 3px rgba(255, 224, 130, 0.8);
+  animation: twinkle var(--dur, 3.6s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes floatPetal {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% { opacity: 0.85; }
+  85% { opacity: 0.75; }
+  100% {
+    transform: translate3d(var(--drift, 40px), 105vh, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.7); }
+  50% { opacity: 0.95; transform: scale(1.25); }
+}
+
+/* ---------- Scene Overlay Content & Reveal ---------- */
+.scene-content {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  padding: 68px 24px 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scene.is-visible .reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-d1 { transition-delay: 0.12s; }
+.reveal-d2 { transition-delay: 0.26s; }
+.reveal-d3 { transition-delay: 0.42s; }
+.reveal-d4 { transition-delay: 0.58s; }
+
+/* ---------- Unified Continuous Scroll-Camera Stage ---------- */
+.journey-stage {
+  position: relative;
+  width: 100%;
+  height: 880dvh;
+  background: #140c06;
+}
+
+.camera-viewport {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #140c06;
+  contain: layout style paint;
+}
+
+.cam-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  contain: layout style;
+}
+
+.cam-slide.is-visible {
+  will-change: transform, opacity;
+}
+
+.cam-slide:not(.is-visible) .sanctum-bell-img,
+.cam-slide:not(.is-visible) .petal,
+.cam-slide:not(.is-visible) .sparkle {
+  animation-play-state: paused;
+}
+
+.cam-slide .scene-bg {
+  transform: scale(1.03);
+  transition: none;
+}
+
+/* Soft atmospheric edge feathers for seamless horizontal/vertical camera pans */
+.cam-slide.feather-from-right {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 14%, black 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 14%, black 100%);
+}
+
+.cam-slide.feather-from-left {
+  -webkit-mask-image: linear-gradient(to left, transparent 0%, black 14%, black 100%);
+  mask-image: linear-gradient(to left, transparent 0%, black 14%, black 100%);
+}
+
+.cam-slide.feather-from-top {
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, black 16%, black 100%);
+  mask-image: linear-gradient(to top, transparent 0%, black 16%, black 100%);
+}
+
+[data-parallax-text] {
+  will-change: transform, opacity;
+}
+
+.sanctum-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.sanctum-media-plane {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, calc(100dvh * 9 / 16));
+  height: auto;
+  aspect-ratio: 9 / 16;
+  transform: translate(-50%, -50%) scale(1);
+  transform-origin: center 48%;
+  will-change: transform;
+}
+
+.sanctum-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+}
+
+.sanctum-bell-slot {
+  position: absolute;
+  left: 39.95%;
+  top: 3.57%;
+  width: 20.11%;
+  height: 28.27%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.sanctum-bell-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform-origin: 50% 4%;
+  animation: bellRing 2.1s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes bellRing {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+.sanctum-golden-aura {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 48%, rgba(255, 216, 132, 0.36), transparent 62%);
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.sanctum-content {
+  position: relative;
+  z-index: 5;
+  padding: 0 22px 84px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(22px);
+  will-change: opacity, transform;
+}
+
+/* ---------- Scene 1A: Blue Sky & Parallax Soft Clouds ---------- */
+.sky-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(180deg, #b8d8eb 0%, #dcebf3 58%, #f2ece3 100%);
+  will-change: opacity;
+}
+
+.sky-stage.is-hidden .sky-cloud-drift {
+  animation-play-state: paused;
+}
+
+.sky-bg-img {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  object-fit: cover;
+  object-position: center top;
+  will-change: transform;
+}
+
+.sky-cloud-parallax {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.sky-cloud-drift {
+  position: absolute;
+  inset: 0;
+}
+
+.sky-cloud-drift.drift-slow {
+  animation: cloudDriftSlow 26s ease-in-out infinite alternate;
+}
+
+.sky-cloud-drift.drift-medium {
+  animation: cloudDriftMedium 18s ease-in-out infinite alternate;
+}
+
+.cloud-puff {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 253, 249, 0.72) 0%,
+    rgba(255, 251, 244, 0.36) 46%,
+    rgba(255, 251, 244, 0) 76%
+  );
+  filter: blur(12px);
+}
+
+.puff-1 {
+  width: 78%;
+  height: 22%;
+  top: 7%;
+  left: -18%;
+}
+
+.puff-2 {
+  width: 74%;
+  height: 20%;
+  top: 24%;
+  right: -20%;
+}
+
+.puff-3 {
+  width: 68%;
+  height: 18%;
+  top: 16%;
+  right: -12%;
+  opacity: 0.75;
+}
+
+.puff-4 {
+  width: 82%;
+  height: 22%;
+  top: 34%;
+  left: -14%;
+  opacity: 0.65;
+}
+
+@keyframes cloudDriftSlow {
+  0% { transform: translate3d(-16px, 0, 0); }
+  100% { transform: translate3d(18px, -6px, 0); }
+}
+
+@keyframes cloudDriftMedium {
+  0% { transform: translate3d(16px, 0, 0); }
+  100% { transform: translate3d(-20px, 6px, 0); }
+}
+
+.temple-camera {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.temple-world {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(195%, calc(100dvh * 1.15));
+  height: auto;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, 0) scale(0.54);
+  transform-origin: 50% 80.22%;
+  will-change: transform;
+}
+
+.doorway-sanctum-peek {
+  position: absolute;
+  left: 44.14%;
+  top: 70.9%;
+  width: 11.72%;
+  height: 18.65%;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.doorway-sanctum-peek img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 44%;
+  transform: scale(1.12);
+  filter: brightness(0.95) saturate(1.08);
+}
+
+.doorway-glow {
+  position: absolute;
+  left: 44.14%;
+  top: 70.9%;
+  width: 11.72%;
+  height: 18.65%;
+  z-index: 1;
+  background: radial-gradient(circle at 50% 52%, rgba(255, 224, 148, 0.72), rgba(255, 180, 70, 0.16) 72%, transparent);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.doorway-portal {
+  position: absolute;
+  left: 44.14%;
+  top: 70.9%;
+  width: 11.72%;
+  height: 18.65%;
+  z-index: 2;
+  display: flex;
+  perspective: 420px;
+  transform-style: preserve-3d;
+}
+
+.temple-door {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+  background: #3a2110;
+}
+
+.temple-door img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+  filter: brightness(0.95) contrast(1.04);
+}
+
+.door-left {
+  transform-origin: left center;
+  border-right: 0.5px solid rgba(255, 219, 138, 0.45);
+  box-shadow: inset -2px 0 8px rgba(0, 0, 0, 0.55);
+}
+
+.door-right {
+  transform-origin: right center;
+  border-left: 0.5px solid rgba(255, 219, 138, 0.45);
+  box-shadow: inset 2px 0 8px rgba(0, 0, 0, 0.55);
+}
+
+.door-handle {
+  position: absolute;
+  top: 52%;
+  width: 8%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #f5cf76;
+  background: radial-gradient(circle, #fce49c, #a47324);
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.65);
+}
+
+.door-left .door-handle {
+  right: 12%;
+}
+
+.door-right .door-handle {
+  left: 12%;
+}
+
+.gopuram-frame-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  padding: 54px 22px 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0) 45%,
+    rgba(24, 15, 8, 0.22) 100%
+  );
+  will-change: opacity, transform;
+}
+
+.hero-top-group {
+  width: 100%;
+  max-width: 390px;
+  height: calc(44dvh - 54px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  border-radius: 22px;
+}
+
+.hero-parallax-item {
+  will-change: transform, opacity;
+}
+
+/* Staggered Load Fade-Up Reveal: 1st Name -> 2nd Title Above -> 3rd Date Below */
+.hero-reveal {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.hero-reveal-1 {
+  animation: heroParallaxFadeUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+.hero-reveal-2 {
+  animation: heroParallaxFadeUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.82s both;
+}
+
+.hero-reveal-3 {
+  animation: heroParallaxFadeUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) 1.32s both;
+}
+
+@keyframes heroParallaxFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.temple-journey.is-visible .reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-cue-btn {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* ---------- Scene 1: Temple Gopuram Hero ---------- */
+.scene-hero .scene-content {
+  justify-content: space-between;
+  padding-top: 76px;
+  padding-bottom: 30px;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.86);
+  border: 1px solid rgba(164, 122, 48, 0.45);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #7d5616;
+  box-shadow: 0 4px 16px rgba(84, 108, 128, 0.14);
+}
+
+.hero-couple-top {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1.72rem, 5.6vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+  color: #261a10;
+  text-shadow: 0 2px 18px rgba(255, 255, 255, 0.88), 0 1px 4px rgba(255, 252, 245, 0.75);
+}
+
+.hero-date-sub {
+  margin-top: 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #46321f;
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.86);
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 68px;
+  left: 0;
+  right: 0;
+  width: fit-content;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #fffaf0;
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+  animation: bobCue 2s ease-in-out infinite;
+}
+
+.scroll-cue svg {
+  width: 18px;
+  height: 18px;
+}
+
+@keyframes bobCue {
+  0%, 100% { transform: translateY(0); opacity: 0.85; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+
+/* ---------- Scene 2: Ganesha Sanctum ---------- */
+.scene-sanctum .scene-content {
+  justify-content: flex-end;
+  padding: 64px 20px 84px;
+}
+
+.sanctum-blessing {
+  max-width: min(88vw, 360px);
+  padding: 0 6px;
+  background: transparent;
+  border: 0;
+}
+
+.sanctum-mantra {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 5vw, 1.95rem);
+  font-weight: 700;
+  color: var(--gold-light);
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 16px rgba(10, 6, 3, 0.96), 0 1px 4px rgba(10, 6, 3, 0.9);
+}
+
+.sanctum-sub {
+  margin-top: 8px;
+  font-size: clamp(0.92rem, 3.1vw, 1.08rem);
+  line-height: 1.48;
+  color: rgba(255, 249, 238, 0.96);
+  text-shadow: 0 2px 14px rgba(10, 6, 3, 0.96), 0 1px 4px rgba(10, 6, 3, 0.9);
+}
+
+/* ---------- Scene 2 -> 3: 4-Pillar Garden Pavilion Portal ---------- */
+.pillar-camera {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.pillar-frame-img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, calc(100dvh * 9 / 16));
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: fill;
+  transform: translate(-50%, -50%) scale(1);
+  transform-origin: 50% 48%;
+  will-change: transform;
+}
+
+/* ---------- Scene 3: Olive-Sage Invitation Arch & Opening Green Double Doors ---------- */
+.invite-media-plane {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, calc(100dvh * 9 / 16));
+  height: auto;
+  aspect-ratio: 9 / 16;
+  transform: translate(-50%, -50%) scale(1);
+  transform-origin: 50% 48%;
+  will-change: transform;
+}
+
+.green-doorway-glow {
+  position: absolute;
+  left: 20.11%;
+  top: 18.9%;
+  width: 59.26%;
+  height: 63.1%;
+  z-index: 1;
+  background: radial-gradient(circle at 50% 55%, rgba(255, 226, 160, 0.42), rgba(255, 195, 110, 0.1) 70%, transparent);
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.green-doorway-portal {
+  position: absolute;
+  left: 20.11%;
+  top: 18.9%;
+  width: 59.26%;
+  height: 63.1%;
+  z-index: 2;
+  display: flex;
+  perspective: 680px;
+  transform-style: preserve-3d;
+}
+
+.green-door {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.green-door img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+}
+
+.green-door-left {
+  transform-origin: left center;
+}
+
+.green-door-right {
+  transform-origin: right center;
+}
+
+.invite-frame-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.scene-invite .scene-content {
+  position: relative;
+  z-index: 4;
+  height: 100%;
+  justify-content: center;
+  padding: 32% 16px 26%;
+}
+
+.arch-card {
+  width: min(46%, 222px);
+  max-width: 222px;
+  padding: 8px 6px;
+  color: #fffdf8;
+  text-shadow: 0 1px 10px rgba(32, 39, 22, 0.45);
+}
+
+.arch-dear {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.08rem, 3.6vw, 1.26rem);
+  color: #fdf8eb;
+}
+
+.arch-invite-line {
+  margin-top: 6px;
+  font-size: clamp(0.74rem, 2.4vw, 0.84rem);
+  line-height: 1.45;
+  color: rgba(255, 252, 244, 0.94);
+}
+
+.arch-name {
+  margin-top: 10px;
+  font-family: var(--font-script);
+  font-size: clamp(1.68rem, 5.8vw, 2.18rem);
+  font-weight: 400;
+  line-height: 1.14;
+  color: #fffef9;
+  text-shadow: 0 2px 12px rgba(28, 35, 19, 0.45);
+}
+
+body.lang-ta .arch-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.06rem, 3.5vw, 1.32rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.arch-parent {
+  margin-top: 2px;
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  color: rgba(255, 252, 242, 0.88);
+}
+
+.arch-amp {
+  margin: 5px 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--gold-light);
+}
+
+.arch-venue-mini {
+  margin-top: 12px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(255, 252, 240, 0.28);
+  font-size: clamp(0.64rem, 2.1vw, 0.72rem);
+  line-height: 1.38;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fdf5de;
+}
+
+
+
+/* ---------- Scene 4B: Nichayathartham Sofa Pavilion + Joining Wedding Rings ---------- */
+.scene-nichayam {
+  overflow: hidden;
+  background: transparent;
+}
+
+.nichayam-media-plane {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, calc(100dvh * 9 / 16));
+  height: auto;
+  aspect-ratio: 9 / 16;
+  transform: translate(-50%, -50%) scale(1);
+  transform-origin: 50% 60%;
+  will-change: transform;
+}
+
+.nichayam-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+}
+
+.nichayam-stage-content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 17.5%;
+  height: 45%;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 22px;
+  text-align: center;
+}
+
+.nichayam-backdrop-halo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(56%, 272px);
+  max-width: 272px;
+  padding: 4px 6px;
+  background: transparent;
+}
+
+.rings-join-stage {
+  position: relative;
+  width: 168px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.rings-join-glow {
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 246, 206, 0.85) 0%,
+    rgba(250, 206, 110, 0.35) 42%,
+    rgba(250, 206, 110, 0) 72%
+  );
+  filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.join-ring {
+  width: 66px;
+  height: 66px;
+  object-fit: contain;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.join-ring-left {
+  z-index: 2;
+}
+
+.join-ring-right {
+  z-index: 3;
+}
+
+.nichayam-header {
+  width: 100%;
+  max-width: 268px;
+}
+
+.ceremony-kicker.nichayam-kicker {
+  font-size: 0.72rem;
+  color: #7a4611;
+  font-weight: 700;
+  text-shadow: 0 1px 10px rgba(255, 250, 242, 0.96);
+}
+
+.ceremony-title-dark.nichayam-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.16rem, 3.7vw, 1.52rem);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #241308;
+  text-shadow: 0 2px 14px rgba(255, 250, 242, 0.95);
+}
+
+body.lang-ta .ceremony-title-dark.nichayam-title {
+  letter-spacing: 0.02em;
+  font-size: clamp(1.22rem, 4vw, 1.62rem);
+}
+
+.nichayam-meta {
+  color: #2d180a !important;
+  font-size: clamp(0.98rem, 3.1vw, 1.12rem) !important;
+  line-height: 1.38 !important;
+  font-weight: 600;
+  margin-top: 5px !important;
+  text-shadow: 0 1px 12px rgba(255, 249, 238, 0.95);
+}
+
+.nichayam-venue {
+  color: #4a2b13 !important;
+  font-size: clamp(0.84rem, 2.7vw, 0.95rem) !important;
+  font-weight: 600;
+  text-shadow: 0 1px 10px rgba(255, 249, 238, 0.95);
+}
+
+/* Compact Ceremony Countdown Timer Grid (Used in both Nichayam & Wedding) */
+.ceremony-timer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  width: 100%;
+  max-width: min(92%, 238px);
+  margin: 8px auto 0;
+}
+
+.ct-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 4px;
+  border-radius: 12px;
+  background: rgba(45, 25, 11, 0.86);
+  border: 1px solid rgba(243, 214, 146, 0.55);
+  box-shadow: 0 4px 12px rgba(24, 13, 6, 0.18);
+}
+
+.ct-num {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff6df;
+}
+
+.ct-unit {
+  margin-top: 3px;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f3dc9f;
+}
+
+.wedding-timer .ct-box {
+  background: rgba(255, 250, 240, 0.86);
+  border-color: rgba(154, 108, 38, 0.45);
+}
+
+.wedding-timer .ct-num {
+  color: #361d0e;
+}
+
+.wedding-timer .ct-unit {
+  color: #7d4c14;
+}
+
+.nichayam-location-pill {
+  margin-top: 8px !important;
+  padding: 6px 16px !important;
+  border-color: rgba(114, 72, 24, 0.55) !important;
+  background: rgba(45, 25, 11, 0.84) !important;
+  color: #fffaf0 !important;
+}
+
+/* ---------- Scene 5b & Scene 7: Ceremony Overlays (Nichayathartham & Muhurtham) ---------- */
+.scene-ceremony-dark .scene-content {
+  justify-content: flex-start;
+  padding-top: 96px;
+}
+
+.ceremony-header-glow {
+  max-width: 340px;
+  color: #fffdf7;
+  text-shadow: 0 2px 18px rgba(10, 6, 4, 0.85), 0 0 32px rgba(10, 6, 4, 0.65);
+}
+
+.ceremony-kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 4px;
+}
+
+.ceremony-title-glow {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 6.2vw, 2.3rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fffef9;
+}
+
+body.lang-ta .ceremony-title-glow {
+  letter-spacing: 0.02em;
+  font-size: clamp(1.5rem, 5.5vw, 2rem);
+}
+
+.ceremony-meta {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #fff9ec;
+}
+
+.ceremony-venue {
+  margin-top: 4px;
+  font-size: 0.88rem;
+  color: #f9e8c3;
+}
+
+.location-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 14px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 248, 232, 0.85);
+  background: rgba(22, 15, 10, 0.65);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.location-pill:hover {
+  background: rgba(255, 248, 232, 0.95);
+  color: #241b14;
+}
+
+/* ---------- Scene 6: Starry Twilight — Story & Live Countdown ---------- */
+.scene-story .scene-content {
+  justify-content: flex-start;
+  padding-top: 84px;
+  gap: 18px;
+}
+
+.story-block {
+  max-width: 360px;
+  background: rgba(18, 18, 38, 0.48);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(243, 220, 159, 0.26);
+  border-radius: 22px;
+  padding: 20px 20px;
+  box-shadow: 0 14px 40px rgba(8, 8, 20, 0.4);
+}
+
+.section-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.story-heading {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: #fffaf0;
+}
+
+.story-copy {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: rgba(255, 248, 238, 0.92);
+}
+
+/* Countdown Grid */
+.countdown-wrap {
+  width: 100%;
+  max-width: 360px;
+  background: rgba(24, 18, 28, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(243, 220, 159, 0.32);
+  border-radius: 22px;
+  padding: 18px 16px;
+}
+
+.countdown-target-tabs {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  padding: 3px;
+  margin-top: 8px;
+}
+
+.cd-tab {
+  border: 0;
+  background: transparent;
+  color: rgba(255, 246, 230, 0.75);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cd-tab.active {
+  background: rgba(231, 191, 103, 0.9);
+  color: #1f160c;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.cd-box {
+  background: rgba(255, 250, 240, 0.08);
+  border: 1px solid rgba(243, 220, 159, 0.22);
+  border-radius: 14px;
+  padding: 10px 4px;
+}
+
+.cd-num {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #fff8e8;
+}
+
+.cd-unit {
+  margin-top: 4px;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.countdown-sub {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  color: rgba(255, 244, 226, 0.85);
+}
+
+/* ---------- Scene 5 (was 7): Muhurtham Mandapam ---------- */
+.scene-muhurtham {
+  background: linear-gradient(180deg, #f3e4d2 0%, #f4dcc1 56%, #e7ccb0 100%);
+}
+
+.muhurtham-media-plane {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, calc(100dvh * 9 / 16));
+  height: auto;
+  aspect-ratio: 9 / 16;
+  transform: translate(-50%, -50%) scale(1);
+  transform-origin: 50% 52%;
+  will-change: transform;
+}
+
+.scene-muhurtham.is-distant .muhurtham-media-plane {
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 54%, black 52%, transparent 98%);
+  mask-image: radial-gradient(ellipse 72% 72% at 50% 54%, black 52%, transparent 98%);
+}
+
+.muhurtham-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+}
+
+.mandapam-portal-glow {
+  position: absolute;
+  left: 50%;
+  top: 61%;
+  width: 48%;
+  height: 28%;
+  transform: translate(-50%, -50%) scale(0.75);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 250, 232, 0.96) 0%,
+    rgba(255, 232, 174, 0.72) 48%,
+    rgba(255, 224, 152, 0) 78%
+  );
+  filter: blur(12px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  will-change: transform, opacity;
+}
+
+.scene-muhurtham .scene-content {
+  height: 100%;
+  justify-content: flex-start;
+  padding-top: 62px;
+}
+
+.muhurtham-header {
+  max-width: min(82vw, 310px);
+  color: #3a2314;
+  text-shadow: 0 1px 16px rgba(255, 246, 229, 0.95);
+}
+
+.muhurtham-header .ceremony-meta {
+  margin-top: 6px;
+  font-size: 1.02rem;
+}
+
+.muhurtham-header .location-pill {
+  margin-top: 8px;
+  padding: 6px 16px;
+}
+
+.muhurtham-header .ceremony-kicker {
+  color: #8f5c18;
+  font-weight: 700;
+  text-shadow: none;
+}
+
+.muhurtham-header .ceremony-title-glow {
+  color: #361d0e;
+  text-shadow: 0 1px 18px rgba(255, 248, 232, 0.9);
+}
+
+.muhurtham-header .ceremony-meta {
+  color: #462a16;
+  text-shadow: 0 1px 14px rgba(255, 248, 232, 0.9);
+}
+
+.muhurtham-header .ceremony-venue {
+  color: #5b381e;
+  font-weight: 600;
+  text-shadow: 0 1px 14px rgba(255, 248, 232, 0.95);
+}
+
+.muhurtham-header .location-pill {
+  border-color: rgba(86, 51, 23, 0.55);
+  background: rgba(255, 250, 240, 0.86);
+  color: #3a2314;
+}
+
+.muhurtham-header .location-pill:hover {
+  background: #3a2314;
+  color: #fff;
+}
+
+/* ---------- Scene 6 (was 8): Blush RSVP Arch ---------- */
+.scene-rsvp {
+  overflow: hidden;
+  background: linear-gradient(180deg, #f4e9e1 0%, #efdcd4 100%);
+}
+
+.rsvp-media-plane {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, calc(100dvh * 9 / 16));
+  height: auto;
+  aspect-ratio: 9 / 16;
+  transform: translate(-50%, -50%) scale(1);
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.rsvp-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+}
+
+.scene-rsvp .scene-content {
+  height: 100%;
+  justify-content: center;
+  padding: 28% 16px 20%;
+}
+
+.rsvp-arch-inner {
+  width: min(43%, 202px);
+  max-width: 202px;
+  color: var(--blush);
+}
+
+.rsvp-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.48rem, 4.8vw, 1.84rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #6b343a;
+}
+
+.rsvp-lead {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(0.84rem, 2.55vw, 0.96rem);
+  line-height: 1.38;
+  color: #6b3c42;
+}
+
+.rsvp-sign {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  color: #7c494f;
+}
+
+.rsvp-couple-script {
+  margin-top: 3px;
+  font-family: var(--font-script);
+  font-size: clamp(1.26rem, 4.2vw, 1.52rem);
+  line-height: 1.12;
+  color: #5c272d;
+}
+
+body.lang-ta .rsvp-couple-script {
+  font-family: var(--font-display);
+  font-size: clamp(1.02rem, 3.2vw, 1.16rem);
+  font-weight: 700;
+  line-height: 1.28;
+}
+
+.rsvp-actions {
+  margin: 12px auto 0;
+  max-width: 184px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  align-items: center;
+}
+
+.btn-rsvp-primary {
+  width: 100%;
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 14px;
+  background: linear-gradient(135deg, #8b3e48, #632830);
+  color: #fffaf5;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(99, 40, 48, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-rsvp-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(99, 40, 48, 0.4);
+}
+
+.btn-rsvp-secondary {
+  width: 100%;
+  border: 1px solid rgba(139, 62, 72, 0.45);
+  border-radius: 999px;
+  padding: 7px 12px;
+  background: rgba(255, 250, 248, 0.72);
+  color: #632830;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-rsvp-secondary:hover {
+  background: rgba(255, 250, 248, 0.96);
+}
+
+.rsvp-status-msg {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #2f5e39;
+  background: rgba(235, 250, 238, 0.9);
+  padding: 6px 12px;
+  border-radius: 10px;
+  display: none;
+}
+
+.rsvp-status-msg.show {
+  display: block;
+}
+
+.rsvp-portal-glow {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 56%;
+  height: 44%;
+  transform: translate(-50%, -50%) scale(0.75);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 251, 236, 0.96) 0%,
+    rgba(255, 230, 178, 0.72) 48%,
+    rgba(255, 224, 152, 0) 78%
+  );
+  filter: blur(12px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+  will-change: transform, opacity;
+}
+
+/* ---------- Scene 7 (Finale): Vanakkam Couple Welcome ---------- */
+.scene-vanakkam {
+  background: linear-gradient(180deg, #f8e8d3 0%, #f1d8be 100%);
+}
+
+.vanakkam-media-plane {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, calc(100dvh * 9 / 16));
+  height: auto;
+  aspect-ratio: 9 / 16;
+  transform: translate(-50%, -50%) scale(1);
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.vanakkam-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+}
+
+.scene-vanakkam .scene-content {
+  height: 100%;
+  justify-content: flex-start;
+  padding-top: 23.5%;
+  padding-left: 28px;
+  padding-right: 28px;
+}
+
+.vanakkam-welcome-inner {
+  max-width: 282px;
+  text-align: center;
+  color: #4f251b;
+}
+
+.vanakkam-kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #8f4e22;
+}
+
+.vanakkam-message {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 4.6vw, 1.72rem);
+  font-weight: 600;
+  line-height: 1.28;
+  color: #4b211a;
+  text-shadow: 0 1px 12px rgba(255, 248, 236, 0.85);
+}
+
+body.lang-ta .vanakkam-message {
+  font-size: clamp(1.06rem, 3.6vw, 1.26rem);
+  line-height: 1.48;
+  font-weight: 700;
+}
+
+.vanakkam-sign {
+  margin-top: 10px;
+  font-family: var(--font-script);
+  font-size: 1.42rem;
+  line-height: 1.2;
+  color: #7c3829;
+}
+
+body.lang-ta .vanakkam-sign {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+/* ---------- Modal Sheets (Schedule, Venue & RSVP Form) ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(12, 8, 5, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+}
+
+@media (min-width: 541px) {
+  .modal-backdrop {
+    align-items: center;
+  }
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-sheet {
+  width: 100%;
+  max-width: 420px;
+  max-height: 86dvh;
+  overflow-y: auto;
+  background: #fdf9f0;
+  color: var(--ink);
+  border-radius: 24px;
+  padding: 24px 20px;
+  border: 1px solid rgba(212, 168, 83, 0.45);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  animation: sheetUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes sheetUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #362211;
+}
+
+.modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(54, 34, 17, 0.16);
+  background: transparent;
+  color: #362211;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* Schedule Cards inside Sheet */
+.schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sched-item {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid rgba(212, 168, 83, 0.28);
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.sched-item:hover {
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.sched-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.sched-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #3b2412;
+}
+
+.sched-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f8edd4;
+  color: #7d5316;
+}
+
+.sched-meta {
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: #66513d;
+}
+
+.venue-box {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 16px;
+  background: #f7efe0;
+  border: 1px solid rgba(212, 168, 83, 0.32);
+}
+
+.venue-box h4 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: #3b2412;
+}
+
+.venue-box p {
+  margin-top: 4px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #5c4938;
+}
+
+.venue-actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.venue-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+}
+
+.venue-btn.primary {
+  background: #3b2412;
+  color: #fff;
+}
+
+.venue-btn.outline {
+  background: #fff;
+  color: #3b2412;
+  border: 1px solid rgba(59, 36, 18, 0.25);
+}
+
+/* RSVP Form */
+.form-field {
+  margin-bottom: 12px;
+}
+
+.form-field label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #4d3929;
+  margin-bottom: 5px;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(59, 36, 18, 0.22);
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+}
+
+.check-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: #3b2412;
+}
+
+.check-row input {
+  width: 16px;
+  height: 16px;
+  accent-color: #8b3e48;
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 72px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: rgba(24, 16, 10, 0.92);
+  color: #fdf6e6;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  border: 1px solid rgba(243, 220, 159, 0.35);
+  z-index: 120;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
