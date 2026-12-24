@@ -72,6 +72,7 @@
       checkWed: 'Muhurtham · Mon, 8 Feb (9:00 AM)',
       labelWishes: 'Blessings or Note (optional)',
       submitRsvpBtn: 'Send Blessings & RSVP',
+      rsvpSending: 'Saving RSVP…',
       daysWord: 'days',
       rsvpThanks: (name) =>
         `Thank you, ${name}! Your RSVP has been saved with love.`,
@@ -145,6 +146,7 @@
       checkWed: 'முகூர்த்தம் · திங்கள், 8 பிப் (காலை 9:00)',
       labelWishes: 'வாழ்த்துக்கள் / குறிப்பு (விருப்பம்)',
       submitRsvpBtn: 'வாழ்த்துக்கள் & பதிவு சமர்ப்பிக்க',
+      rsvpSending: 'சேமிக்கப்படுகிறது…',
       daysWord: 'நாட்கள்',
       rsvpThanks: (name) =>
         `நன்றி, ${name}! தங்கள் வருகை பதிவு செய்யப்பட்டது.`,
@@ -1170,9 +1172,13 @@
     });
   });
 
-  /* ---------- RSVP Submission (Local Storage + Toast) ---------- */
+  /* ---------- RSVP Submission (Google Sheet Apps Script + Local Storage) ---------- */
+  // Deploy the Google Sheet Apps Script as a Web App ("Anyone") and paste its /exec URL below:
+  const RSVP_SHEET_WEBAPP_URL =
+    'https://script.google.com/macros/s/AKfycbxfF9fhl_HF_AvUOpabxDzSytxeVCVOcqgHCVsjTvqiRRMTATcRatNjanredE7UMUX_/exec';
   const rsvpForm = document.getElementById('rsvpForm');
   const rsvpBanner = document.getElementById('rsvpSavedBanner');
+  const rsvpSubmitBtn = rsvpForm?.querySelector('button[type="submit"]');
 
   function restoreRsvp() {
     try {
@@ -1184,8 +1190,9 @@
     } catch (_) {}
   }
 
-  rsvpForm?.addEventListener('submit', (e) => {
+  rsvpForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const dict = TRANSLATIONS[currentLang];
     const name = document.getElementById('rsvpName').value.trim();
     const guests = document.getElementById('rsvpCount').value;
     const wishes = document.getElementById('rsvpWishes').value.trim();
@@ -1193,13 +1200,43 @@
       (c) => c.value
     );
 
-    const payload = { name, guests, events, wishes, savedAt: new Date().toISOString() };
+    const payload = {
+      name,
+      guests,
+      events: events.join(', '),
+      wishes,
+      language: currentLang,
+      submittedAt: new Date().toISOString(),
+    };
+
+    if (rsvpSubmitBtn) {
+      rsvpSubmitBtn.disabled = true;
+      rsvpSubmitBtn.textContent = dict.rsvpSending;
+    }
+
     try {
       localStorage.setItem('jj_wedding_rsvp', JSON.stringify(payload));
     } catch (_) {}
 
+    const sheetUrl = RSVP_SHEET_WEBAPP_URL.trim();
+    if (sheetUrl) {
+      try {
+        await fetch(sheetUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+        });
+      } catch (_) {}
+    }
+
+    if (rsvpSubmitBtn) {
+      rsvpSubmitBtn.disabled = false;
+      rsvpSubmitBtn.textContent = dict.submitRsvpBtn;
+    }
+
     closeModal('rsvpModal');
-    const msg = TRANSLATIONS[currentLang].rsvpThanks(name);
+    const msg = dict.rsvpThanks(name);
     if (rsvpBanner) {
       rsvpBanner.textContent = msg;
       rsvpBanner.classList.add('show');

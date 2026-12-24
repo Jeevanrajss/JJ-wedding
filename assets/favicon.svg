@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="jjGold" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7E5AF" />
+      <stop offset="50%" stop-color="#D4A853" />
+      <stop offset="100%" stop-color="#F3DC9F" />
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="#1A110A" stroke="url(#jjGold)" stroke-width="2.4" />
+  <circle cx="32" cy="32" r="24.5" fill="none" stroke="rgba(243, 220, 159, 0.38)" stroke-width="1.1" />
+  <text x="32" y="38.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#F7E6B7">
+    J<tspan font-style="italic" font-size="18" fill="#D4A853">&amp;</tspan>J
+  </text>
+</svg>
