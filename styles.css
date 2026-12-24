@@ -1992,18 +1992,120 @@ body.lang-ta .vanakkam-message {
   font-weight: 700;
 }
 
-.vanakkam-sign {
+.vanakkam-signature {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
   margin-top: 10px;
+}
+
+.vanakkam-sign {
   font-family: var(--font-script);
-  font-size: 1.42rem;
-  line-height: 1.2;
+  font-size: 1.56rem;
+  line-height: 1.24;
+  padding: 2px 8px;
   color: #7c3829;
+  clip-path: inset(0 100% 0 0);
+  -webkit-clip-path: inset(0 100% 0 0);
+  opacity: 0;
+  will-change: clip-path, opacity;
 }
 
 body.lang-ta .vanakkam-sign {
   font-family: var(--font-display);
-  font-size: 0.96rem;
-  font-weight: 600;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.vanakkam-sign-flourish {
+  width: 196px;
+  height: 16px;
+  margin-top: -2px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.vanakkam-flourish-path {
+  stroke-dasharray: 380;
+  stroke-dashoffset: 380;
+}
+
+.vanakkam-pen-spark {
+  position: absolute;
+  top: 44%;
+  left: 4%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffdf4 15%, #e7bf67 60%, rgba(212, 168, 83, 0) 100%);
+  box-shadow: 0 0 10px 3px rgba(231, 191, 103, 0.85);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.scene-vanakkam.is-signing .vanakkam-sign {
+  animation: signInkSweep 1.65s cubic-bezier(0.32, 0.04, 0.2, 1) 0.15s forwards;
+}
+
+.scene-vanakkam.is-signing .vanakkam-flourish-path {
+  animation: signFlourishDraw 0.95s cubic-bezier(0.25, 0.1, 0.25, 1) 1.35s forwards;
+}
+
+.scene-vanakkam.is-signing .vanakkam-pen-spark {
+  animation: signPenGlide 1.65s cubic-bezier(0.32, 0.04, 0.2, 1) 0.15s forwards;
+}
+
+@keyframes signInkSweep {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    -webkit-clip-path: inset(0 100% 0 0);
+    opacity: 0.35;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(0 0% 0 0);
+    -webkit-clip-path: inset(0 0% 0 0);
+    opacity: 1;
+  }
+}
+
+@keyframes signFlourishDraw {
+  0% {
+    stroke-dashoffset: 380;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes signPenGlide {
+  0% {
+    left: 6%;
+    top: 44%;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.7);
+  }
+  12% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  45% {
+    top: 38%;
+  }
+  75% {
+    top: 46%;
+    opacity: 0.85;
+  }
+  100% {
+    left: 95%;
+    top: 42%;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
 }
 
 /* ---------- Modal Sheets (Schedule, Venue & RSVP Form) ---------- */

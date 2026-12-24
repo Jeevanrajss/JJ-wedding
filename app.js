@@ -379,7 +379,7 @@
         slideVisibility.set(key, false);
         el.style.opacity = '0';
         el.style.visibility = 'hidden';
-        el.classList.remove('is-visible');
+        el.classList.remove('is-visible', 'is-signing');
         el.style.zIndex = '1';
         el.style.pointerEvents = 'none';
       }
@@ -797,6 +797,7 @@
     // SEGMENT 5 (0.745 -> 0.88): 3D Walk-Through Wedding Mandapam -> Blush RSVP Arch
     // =========================================================================
     if (p <= 0.88) {
+      slides.vanakkam?.classList.remove('is-signing');
       hideInactiveSlides(new Set(['muhurtham', 'rsvp']));
       resetRsvpGlow();
       mandapamGlowActive = true;
@@ -881,6 +882,9 @@
       vanakkamMediaPlane.style.transform = `translate3d(-50%, -50%, 0) scale(${vanScale.toFixed(4)})`;
     }
     const vanTextT = easeOutCubic(clamp01((vT - 0.54) / 0.38));
+    if (slides.vanakkam) {
+      slides.vanakkam.classList.toggle('is-signing', vT >= 0.62);
+    }
     setSlideState(slides.vanakkam, {
       opacity: vanAppear,
       z: 2,
