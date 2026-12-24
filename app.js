@@ -927,9 +927,10 @@
 
   /* ---------- Ambient Petals & Fairy-Light Sparkles ---------- */
   function spawnParticles() {
+    const flowerClasses = ['petal rose', 'petal jasmine', 'petal', 'petal rose'];
     document.querySelectorAll('.ambient-particles').forEach((container) => {
       const kind = container.dataset.particles;
-      const count = kind === 'sparkles' ? 10 : 7;
+      const count = kind === 'sparkles' ? 10 : kind === 'flowers' ? 10 : 8;
 
       for (let i = 0; i < count; i++) {
         const el = document.createElement('span');
@@ -938,13 +939,19 @@
           el.style.left = `${8 + Math.random() * 84}%`;
           el.style.top = `${6 + Math.random() * 68}%`;
           el.style.setProperty('--dur', `${2.4 + Math.random() * 2.8}s`);
-          el.style.setProperty('--delay', `${Math.random() * 3.5}s`);
+          el.style.setProperty('--delay', `${(-Math.random() * 3.5).toFixed(2)}s`);
         } else {
-          el.className = kind === 'rose' ? 'petal rose' : 'petal';
-          el.style.left = `${Math.random() * 96}%`;
-          el.style.setProperty('--dur', `${7 + Math.random() * 5}s`);
-          el.style.setProperty('--delay', `${Math.random() * 6}s`);
-          el.style.setProperty('--drift', `${(Math.random() - 0.5) * 70}px`);
+          el.className =
+            kind === 'flowers'
+              ? flowerClasses[i % flowerClasses.length]
+              : kind === 'rose'
+                ? 'petal rose'
+                : 'petal';
+          el.style.left = `${4 + Math.random() * 90}%`;
+          const dur = 6.8 + Math.random() * 4.4;
+          el.style.setProperty('--dur', `${dur.toFixed(2)}s`);
+          el.style.setProperty('--delay', `${(-Math.random() * dur).toFixed(2)}s`);
+          el.style.setProperty('--drift', `${(Math.random() - 0.5) * 72}px`);
         }
         container.appendChild(el);
       }

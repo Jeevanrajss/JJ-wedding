@@ -470,7 +470,15 @@ body.lang-ta {
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-  z-index: 2;
+  z-index: 3;
+}
+
+.scene-invite .ambient-particles {
+  z-index: 4;
+}
+
+.scene-invite .scene-content {
+  z-index: 5;
 }
 
 .petal,
@@ -481,16 +489,22 @@ body.lang-ta {
 }
 
 .petal {
-  width: 10px;
-  height: 14px;
-  border-radius: 60% 0 60% 0;
+  width: 11px;
+  height: 15px;
+  border-radius: 65% 0 65% 0;
   background: radial-gradient(circle at 30% 30%, #ffd54f, #f59e0b);
   animation: floatPetal var(--dur, 9s) linear infinite;
   animation-delay: var(--delay, 0s);
 }
 
 .petal.rose {
-  background: radial-gradient(circle at 30% 30%, #ffe4e8, #f48fb1);
+  background: radial-gradient(circle at 30% 30%, #ffe6eb, #ef86a8);
+}
+
+.petal.jasmine {
+  width: 10px;
+  height: 13px;
+  background: radial-gradient(circle at 30% 30%, #fffdf8, #f7e4b4);
 }
 
 .sparkle {
