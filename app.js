@@ -14,7 +14,7 @@
       scrollCue: 'Scroll',
       sanctumMantra: 'Sri Vinayagar Thunai',
       sanctumSub:
-        'With the divine blessings of Lord Vigneshwara and our beloved elders, we begin our sacred journey together.',
+        'With the divine blessings of Lord Vinayagar and our beloved elders, we begin our sacred journey together.',
       dearGuest: 'Dear Loved Ones,',
       dearNamed: (name) => `Dear ${name},`,
       cordiallyInvited:
@@ -56,7 +56,8 @@
       rsvpBtn: "I'm Attending",
       saveDateBtn: 'Save the Date (.ics)',
       vanakkamKicker: 'Vanakkam',
-      vanakkamMessage: 'We warmly welcome you all to our marriage',
+      vanakkamMessage:
+        '“Some moments stay with us for a lifetime... and we’d love for you to be part of this one.”',
       modalScheduleTitle: 'Wedding Schedule',
       schedEngMeta: 'Sun, 7 Feb 2027 · About 6:30 PM onwards',
       schedWedMeta: 'Mon, 8 Feb 2027 · 9:00 AM – 10:00 AM',
@@ -130,7 +131,8 @@
       rsvpBtn: 'நான் கலந்துகொள்கிறேன்',
       saveDateBtn: 'நாள்காட்டியில் சேர் (.ics)',
       vanakkamKicker: 'வணக்கம்',
-      vanakkamMessage: 'எங்கள் திருமணத்திற்கு உங்கள் அனைவரையும் அன்புடன் வரவேற்கிறோம்',
+      vanakkamMessage:
+        '“சில தருணங்களை வாழ்க்கை முழுக்க மறக்க முடியாது... அந்தத் தருணங்கள்ல நீங்களும் எங்களோட இருக்கணும்னு ஆசைப்படுறோம்.”',
       modalScheduleTitle: 'திருமண நிகழ்ச்சி நிரல்',
       schedEngMeta: 'ஞாயிறு, 7 பிப் 2027 · மாலை 6:30 மணி முதல்',
       schedWedMeta: 'திங்கள், 8 பிப் 2027 · காலை 9:00 – 10:00 மணி',
@@ -399,10 +401,10 @@
     }
   }
 
-  function updateJourneyCamera() {
+  function updateJourneyCamera(overrideP) {
     if (!journeyStage) return;
     const rawScroll = (window.scrollY || window.pageYOffset || 0) - layoutCache.stageTop;
-    const p = clamp01(rawScroll / layoutCache.maxTravel);
+    const p = typeof overrideP === 'number' ? clamp01(overrideP) : clamp01(rawScroll / layoutCache.maxTravel);
 
     if (progressBar) {
       progressBar.style.transform = `scaleX(${p.toFixed(4)})`;
@@ -427,7 +429,7 @@
       }
       if (!muhurthamMediaPlane) return;
       muhurthamMediaPlane.style.transformOrigin = '50% 52%';
-      muhurthamMediaPlane.style.transform = `translate(-50%, ${yOffsetPct.toFixed(2)}%) scale(${scale.toFixed(4)})`;
+      muhurthamMediaPlane.style.transform = `translate3d(-50%, ${yOffsetPct.toFixed(2)}%, 0) scale(${scale.toFixed(4)})`;
     };
 
     const resetMandapamGlow = () => {
@@ -456,11 +458,11 @@
       }
       if (ringLeftImg) {
         ringLeftImg.style.opacity = '1';
-        ringLeftImg.style.transform = 'translate3d(10px, 0px, 0) rotate(-10deg) scale(1)';
+        ringLeftImg.style.transform = 'translate3d(8px, 0px, 0) rotate(-10deg) scale(1)';
       }
       if (ringRightImg) {
         ringRightImg.style.opacity = '1';
-        ringRightImg.style.transform = 'translate3d(-10px, 0px, 0) rotate(10deg) scale(1)';
+        ringRightImg.style.transform = 'translate3d(-8px, 0px, 0) rotate(10deg) scale(1)';
       }
       if (ringsJoinGlow) {
         ringsJoinGlow.style.opacity = '1';
@@ -777,7 +779,7 @@
       const wedEase = easeOutCubic(clamp01((zT - 0.06) / 0.82));
       const wedApproach = 0.62 + 0.38 * wedEase;
       const wedY = -41 - 9 * wedEase;
-      setMuhurthamPlane(wedApproach, wedY, zT < 0.65);
+      setMuhurthamPlane(wedApproach, wedY, zT < 0.35);
 
       const wedTextT = easeOutCubic(clamp01((zT - 0.58) / 0.34));
       setSlideState(slides.muhurtham, {
@@ -912,18 +914,50 @@
     scrollToScene('gopuram');
   });
 
+  let targetProgress = 0;
+  let renderedProgress = 0;
   let scrollRafId = 0;
+  let lastFrameMs = 0;
+
+  function readTargetProgress() {
+    if (!journeyStage) return 0;
+    const rawScroll = (window.scrollY || window.pageYOffset || 0) - layoutCache.stageTop;
+    return clamp01(rawScroll / layoutCache.maxTravel);
+  }
+
+  function tickSmoothCamera(nowMs) {
+    scrollRafId = 0;
+    targetProgress = readTargetProgress();
+    const dt = lastFrameMs ? Math.min(0.05, Math.max(0.001, (nowMs - lastFrameMs) / 1000)) : 0.016;
+    lastFrameMs = nowMs;
+
+    const diff = targetProgress - renderedProgress;
+    if (Math.abs(diff) < 0.00018) {
+      renderedProgress = targetProgress;
+      updateJourneyCamera(renderedProgress);
+      lastFrameMs = 0;
+      return;
+    }
+
+    const factor = 1 - Math.exp(-dt * 20);
+    renderedProgress += diff * factor;
+    updateJourneyCamera(renderedProgress);
+    scrollRafId = window.requestAnimationFrame(tickSmoothCamera);
+  }
+
   function onScroll() {
-    if (scrollRafId) return;
-    scrollRafId = window.requestAnimationFrame(() => {
-      scrollRafId = 0;
-      updateJourneyCamera();
-    });
+    targetProgress = readTargetProgress();
+    if (!scrollRafId) {
+      lastFrameMs = performance.now();
+      scrollRafId = window.requestAnimationFrame(tickSmoothCamera);
+    }
   }
 
   function onResize() {
     measureStageLayout();
-    updateJourneyCamera();
+    targetProgress = readTargetProgress();
+    renderedProgress = targetProgress;
+    updateJourneyCamera(renderedProgress);
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -1312,7 +1346,9 @@
   applyLanguage(params.get('lang') === 'ta' ? 'ta' : 'en');
   restoreRsvp();
   measureStageLayout();
-  updateJourneyCamera();
+  targetProgress = readTargetProgress();
+  renderedProgress = targetProgress;
+  updateJourneyCamera(renderedProgress);
   if (!bgMusic.paused) {
     syncMusicUI(true);
     clearInteractionListeners();

@@ -15,9 +15,11 @@
   --glass: rgba(255, 252, 246, 0.88);
   --glass-dark: rgba(24, 17, 12, 0.56);
   --shadow-soft: 0 12px 40px rgba(20, 12, 6, 0.25);
-  --font-display: 'Cormorant Garamond', 'Noto Serif Tamil', Georgia, serif;
-  --font-script: 'Great Vibes', 'Cormorant Garamond', cursive;
-  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
+  --font-display: 'Playfair Display', 'Noto Serif Tamil', Georgia, serif;
+  --font-script: 'Playfair Display', 'Noto Serif Tamil', Georgia, serif;
+  --font-sans: 'Sniglet', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
+  --fs-body: clamp(0.96rem, 3.1vw, 1.06rem);
+  --fs-meta: clamp(0.86rem, 2.7vw, 0.94rem);
   --stage-max-w: 460px;
 }
 
@@ -38,6 +40,7 @@ html {
 
 body {
   font-family: var(--font-sans);
+  font-weight: 400;
   background: #140f0b;
   min-height: 100dvh;
   overflow-x: hidden;
@@ -45,8 +48,19 @@ body {
 }
 
 body.lang-ta {
-  --font-display: 'Noto Serif Tamil', 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Noto Sans Tamil', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: 'Arima', 'Noto Serif Tamil', Georgia, serif;
+  --font-script: 'Arima', 'Noto Serif Tamil', cursive;
+  --font-sans: 'Kavivanar', 'Noto Sans Tamil', system-ui, sans-serif;
+}
+
+body.lang-ta .hero-badge,
+body.lang-ta .hero-date-sub,
+body.lang-ta .scroll-cue,
+body.lang-ta .ceremony-kicker,
+body.lang-ta .vanakkam-kicker,
+body.lang-ta .ct-unit {
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 
 /* ---------- Desktop Ambient Backdrop (matches active scene) ---------- */
@@ -179,8 +193,8 @@ body.lang-ta {
 .jj-monogram-text {
   position: relative;
   z-index: 1;
-  font-family: var(--font-display);
-  font-size: 0.98rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.94rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1;
@@ -190,8 +204,9 @@ body.lang-ta {
 }
 
 .jj-amp {
-  font-family: var(--font-script);
-  font-size: 0.86rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 0.82rem;
   color: #d4a853;
   margin: 0 0.5px;
 }
@@ -213,8 +228,8 @@ body.lang-ta {
   background: transparent;
   color: #5c4938;
   font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.82rem;
+  font-weight: 400;
   padding: 5px 11px;
   border-radius: 999px;
   cursor: pointer;
@@ -240,8 +255,8 @@ body.lang-ta {
   background: rgba(24, 17, 11, 0.84);
   color: #fdf8ee;
   font-family: var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: 0.84rem;
+  font-weight: 400;
   padding: 0 16px;
   border-radius: 999px;
   white-space: nowrap;
@@ -313,8 +328,8 @@ body.lang-ta {
   background: rgba(24, 16, 9, 0.9);
   color: #fffaf0;
   font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 500;
+  font-size: 0.78rem;
+  font-weight: 400;
   padding: 6px 12px;
   border-radius: 999px;
   cursor: pointer;
@@ -1020,11 +1035,12 @@ body.lang-ta {
   display: inline-block;
   padding: 6px 16px;
   border-radius: 999px;
-  background: rgba(255, 253, 248, 0.86);
+  background: rgba(255, 253, 248, 0.88);
   border: 1px solid rgba(164, 122, 48, 0.45);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #7d5616;
   box-shadow: 0 4px 16px rgba(84, 108, 128, 0.14);
@@ -1033,8 +1049,8 @@ body.lang-ta {
 .hero-couple-top {
   margin-top: 12px;
   font-family: var(--font-display);
-  font-size: clamp(1.72rem, 5.6vw, 2.2rem);
-  font-weight: 700;
+  font-size: clamp(1.88rem, 6vw, 2.42rem);
+  font-weight: 600;
   line-height: 1.15;
   text-wrap: balance;
   color: #261a10;
@@ -1043,9 +1059,10 @@ body.lang-ta {
 
 .hero-date-sub {
   margin-top: 10px;
-  font-size: 0.86rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #46321f;
   text-shadow: 0 1px 12px rgba(255, 255, 255, 0.86);
@@ -1095,17 +1112,19 @@ body.lang-ta {
 
 .sanctum-mantra {
   font-family: var(--font-display);
-  font-size: clamp(1.45rem, 5vw, 1.95rem);
-  font-weight: 700;
+  font-size: clamp(1.56rem, 5.1vw, 2.02rem);
+  font-weight: 600;
   color: var(--gold-light);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   text-shadow: 0 2px 16px rgba(10, 6, 3, 0.96), 0 1px 4px rgba(10, 6, 3, 0.9);
 }
 
 .sanctum-sub {
   margin-top: 8px;
-  font-size: clamp(0.92rem, 3.1vw, 1.08rem);
-  line-height: 1.48;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.5;
   color: rgba(255, 249, 238, 0.96);
   text-shadow: 0 2px 14px rgba(10, 6, 3, 0.96), 0 1px 4px rgba(10, 6, 3, 0.9);
 }
@@ -1213,9 +1232,9 @@ body.lang-ta {
 }
 
 .arch-card {
-  width: min(46%, 222px);
-  max-width: 222px;
-  padding: 8px 6px;
+  width: min(47%, 228px);
+  max-width: 228px;
+  padding: 6px 4px;
   color: #fffdf8;
   text-shadow: 0 1px 10px rgba(32, 39, 22, 0.45);
 }
@@ -1223,23 +1242,26 @@ body.lang-ta {
 .arch-dear {
   font-family: var(--font-display);
   font-style: italic;
-  font-size: clamp(1.08rem, 3.6vw, 1.26rem);
+  font-size: clamp(1.06rem, 3.4vw, 1.22rem);
+  font-weight: 500;
   color: #fdf8eb;
 }
 
 .arch-invite-line {
-  margin-top: 6px;
-  font-size: clamp(0.74rem, 2.4vw, 0.84rem);
-  line-height: 1.45;
-  color: rgba(255, 252, 244, 0.94);
+  margin-top: 5px;
+  font-family: var(--font-sans);
+  font-size: clamp(0.88rem, 2.7vw, 0.96rem);
+  font-weight: 400;
+  line-height: 1.42;
+  color: rgba(255, 252, 244, 0.96);
 }
 
 .arch-name {
-  margin-top: 10px;
+  margin-top: 8px;
   font-family: var(--font-script);
-  font-size: clamp(1.68rem, 5.8vw, 2.18rem);
-  font-weight: 400;
-  line-height: 1.14;
+  font-size: clamp(1.38rem, 4.5vw, 1.76rem);
+  font-weight: 600;
+  line-height: 1.18;
   color: #fffef9;
   text-shadow: 0 2px 12px rgba(28, 35, 19, 0.45);
 }
@@ -1253,27 +1275,31 @@ body.lang-ta .arch-name {
 
 .arch-parent {
   margin-top: 2px;
-  font-size: 0.74rem;
-  letter-spacing: 0.04em;
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
   color: rgba(255, 252, 242, 0.88);
 }
 
 .arch-amp {
-  margin: 5px 0;
+  margin: 4px 0;
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 1.2rem;
+  font-size: 1.18rem;
+  font-weight: 500;
   color: var(--gold-light);
 }
 
 .arch-venue-mini {
-  margin-top: 12px;
-  padding-top: 9px;
+  margin-top: 10px;
+  padding-top: 8px;
   border-top: 1px solid rgba(255, 252, 240, 0.28);
-  font-size: clamp(0.64rem, 2.1vw, 0.72rem);
+  font-family: var(--font-sans);
+  font-size: clamp(0.76rem, 2.35vw, 0.84rem);
+  font-weight: 400;
   line-height: 1.38;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-transform: none;
   color: #fdf5de;
 }
 
@@ -1379,17 +1405,19 @@ body.lang-ta .arch-name {
 }
 
 .ceremony-kicker.nichayam-kicker {
-  font-size: 0.72rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
   color: #7a4611;
-  font-weight: 700;
+  font-weight: 400;
+  letter-spacing: 0.12em;
   text-shadow: 0 1px 10px rgba(255, 250, 242, 0.96);
 }
 
 .ceremony-title-dark.nichayam-title {
   font-family: var(--font-display);
-  font-size: clamp(1.16rem, 3.7vw, 1.52rem);
-  font-weight: 700;
-  letter-spacing: 0.07em;
+  font-size: clamp(1.28rem, 4vw, 1.66rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: #241308;
   text-shadow: 0 2px 14px rgba(255, 250, 242, 0.95);
@@ -1401,18 +1429,20 @@ body.lang-ta .ceremony-title-dark.nichayam-title {
 }
 
 .nichayam-meta {
+  font-family: var(--font-sans) !important;
   color: #2d180a !important;
-  font-size: clamp(0.98rem, 3.1vw, 1.12rem) !important;
-  line-height: 1.38 !important;
-  font-weight: 600;
+  font-size: var(--fs-body) !important;
+  line-height: 1.44 !important;
+  font-weight: 400 !important;
   margin-top: 5px !important;
   text-shadow: 0 1px 12px rgba(255, 249, 238, 0.95);
 }
 
 .nichayam-venue {
+  font-family: var(--font-sans) !important;
   color: #4a2b13 !important;
-  font-size: clamp(0.84rem, 2.7vw, 0.95rem) !important;
-  font-weight: 600;
+  font-size: var(--fs-meta) !important;
+  font-weight: 400 !important;
   text-shadow: 0 1px 10px rgba(255, 249, 238, 0.95);
 }
 
@@ -1422,7 +1452,7 @@ body.lang-ta .ceremony-title-dark.nichayam-title {
   grid-template-columns: repeat(4, 1fr);
   gap: 5px;
   width: 100%;
-  max-width: min(92%, 238px);
+  max-width: min(94%, 250px);
   margin: 8px auto 0;
 }
 
@@ -1439,18 +1469,19 @@ body.lang-ta .ceremony-title-dark.nichayam-title {
 }
 
 .ct-num {
-  font-family: var(--font-display);
-  font-size: 1.18rem;
-  font-weight: 700;
+  font-family: var(--font-sans);
+  font-size: 1.24rem;
+  font-weight: 400;
   line-height: 1;
   color: #fff6df;
 }
 
 .ct-unit {
   margin-top: 3px;
-  font-size: 0.58rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: #f3dc9f;
 }
@@ -1489,8 +1520,10 @@ body.lang-ta .ceremony-title-dark.nichayam-title {
 }
 
 .ceremony-kicker {
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--gold-light);
   margin-bottom: 4px;
@@ -1498,9 +1531,9 @@ body.lang-ta .ceremony-title-dark.nichayam-title {
 
 .ceremony-title-glow {
   font-family: var(--font-display);
-  font-size: clamp(1.65rem, 6.2vw, 2.3rem);
+  font-size: clamp(1.62rem, 5.4vw, 2.18rem);
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: #fffef9;
 }
@@ -1511,17 +1544,19 @@ body.lang-ta .ceremony-title-glow {
 }
 
 .ceremony-meta {
-  margin-top: 10px;
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-  font-weight: 500;
-  line-height: 1.5;
+  margin-top: 8px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.46;
   color: #fff9ec;
 }
 
 .ceremony-venue {
   margin-top: 4px;
-  font-size: 0.88rem;
+  font-family: var(--font-sans);
+  font-size: var(--fs-meta);
+  font-weight: 400;
   color: #f9e8c3;
 }
 
@@ -1727,7 +1762,7 @@ body.lang-ta .ceremony-title-glow {
 
 .muhurtham-header .ceremony-meta {
   margin-top: 6px;
-  font-size: 1.02rem;
+  font-size: var(--fs-body);
 }
 
 .muhurtham-header .location-pill {
@@ -1737,7 +1772,7 @@ body.lang-ta .ceremony-title-glow {
 
 .muhurtham-header .ceremony-kicker {
   color: #8f5c18;
-  font-weight: 700;
+  font-weight: 400;
   text-shadow: none;
 }
 
@@ -1753,7 +1788,7 @@ body.lang-ta .ceremony-title-glow {
 
 .muhurtham-header .ceremony-venue {
   color: #5b381e;
-  font-weight: 600;
+  font-weight: 400;
   text-shadow: 0 1px 14px rgba(255, 248, 232, 0.95);
 }
 
@@ -1802,39 +1837,43 @@ body.lang-ta .ceremony-title-glow {
 }
 
 .rsvp-arch-inner {
-  width: min(43%, 202px);
-  max-width: 202px;
+  width: min(44%, 212px);
+  max-width: 212px;
   color: var(--blush);
 }
 
 .rsvp-title {
   font-family: var(--font-display);
-  font-size: clamp(1.48rem, 4.8vw, 1.84rem);
+  font-size: clamp(1.58rem, 4.9vw, 1.98rem);
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   color: #6b343a;
 }
 
 .rsvp-lead {
   margin-top: 6px;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: clamp(0.84rem, 2.55vw, 0.96rem);
-  line-height: 1.38;
+  font-family: var(--font-sans);
+  font-size: clamp(0.88rem, 2.75vw, 0.96rem);
+  font-weight: 400;
+  line-height: 1.42;
   color: #6b3c42;
 }
 
 .rsvp-sign {
   margin-top: 8px;
-  font-size: 0.78rem;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 400;
   color: #7c494f;
 }
 
 .rsvp-couple-script {
   margin-top: 3px;
   font-family: var(--font-script);
-  font-size: clamp(1.26rem, 4.2vw, 1.52rem);
-  line-height: 1.12;
+  font-style: italic;
+  font-size: clamp(1.22rem, 3.9vw, 1.52rem);
+  font-weight: 600;
+  line-height: 1.24;
   color: #5c272d;
 }
 
@@ -1847,7 +1886,7 @@ body.lang-ta .rsvp-couple-script {
 
 .rsvp-actions {
   margin: 12px auto 0;
-  max-width: 184px;
+  max-width: 192px;
   display: flex;
   flex-direction: column;
   gap: 7px;
@@ -1862,8 +1901,8 @@ body.lang-ta .rsvp-couple-script {
   background: linear-gradient(135deg, #8b3e48, #632830);
   color: #fffaf5;
   font-family: var(--font-sans);
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.9rem;
+  font-weight: 400;
   cursor: pointer;
   box-shadow: 0 6px 18px rgba(99, 40, 48, 0.3);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -1882,8 +1921,8 @@ body.lang-ta .rsvp-couple-script {
   background: rgba(255, 250, 248, 0.72);
   color: #632830;
   font-family: var(--font-sans);
-  font-size: 0.74rem;
-  font-weight: 600;
+  font-size: 0.84rem;
+  font-weight: 400;
   cursor: pointer;
   transition: background 0.2s ease;
 }
@@ -1894,8 +1933,8 @@ body.lang-ta .rsvp-couple-script {
 
 .rsvp-status-msg {
   margin-top: 10px;
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: 0.84rem;
+  font-weight: 400;
   color: #2f5e39;
   background: rgba(235, 250, 238, 0.9);
   padding: 6px 12px;
@@ -1957,39 +1996,63 @@ body.lang-ta .rsvp-couple-script {
 .scene-vanakkam .scene-content {
   height: 100%;
   justify-content: flex-start;
-  padding-top: 23.5%;
-  padding-left: 28px;
-  padding-right: 28px;
+  padding-top: 21%;
+  padding-left: 24px;
+  padding-right: 24px;
 }
 
 .vanakkam-welcome-inner {
-  max-width: 282px;
+  width: 100%;
+  max-width: min(86vw, 316px);
   text-align: center;
   color: #4f251b;
 }
 
 .vanakkam-kicker {
-  font-size: 0.72rem;
-  letter-spacing: 0.24em;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  font-weight: 700;
+  font-weight: 400;
   color: #8f4e22;
 }
 
 .vanakkam-message {
-  margin-top: 8px;
+  margin-top: 6px;
   font-family: var(--font-display);
-  font-size: clamp(1.38rem, 4.6vw, 1.72rem);
-  font-weight: 600;
-  line-height: 1.28;
+  font-style: italic;
+  font-size: clamp(1.16rem, 3.8vw, 1.44rem);
+  font-weight: 500;
+  line-height: 1.34;
   color: #4b211a;
   text-shadow: 0 1px 12px rgba(255, 248, 236, 0.85);
 }
 
 body.lang-ta .vanakkam-message {
-  font-size: clamp(1.06rem, 3.6vw, 1.26rem);
-  line-height: 1.48;
-  font-weight: 700;
+  font-size: clamp(0.96rem, 3.1vw, 1.14rem);
+  line-height: 1.44;
+  font-weight: 600;
+}
+
+.vanakkam-with-love {
+  margin-bottom: 2px;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #8f4e22;
+}
+
+body.lang-ta .vanakkam-with-love {
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'BrothersideSignature';
+  src: url('./assets/brotherside-signature.otf') format('opentype');
+  font-display: swap;
 }
 
 .vanakkam-signature {
@@ -1997,29 +2060,75 @@ body.lang-ta .vanakkam-message {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 10px;
+  margin-top: 8px;
+  width: 100%;
 }
 
-.vanakkam-sign {
-  font-family: var(--font-script);
-  font-size: 1.56rem;
-  line-height: 1.24;
-  padding: 2px 8px;
-  color: #7c3829;
-  clip-path: inset(0 100% 0 0);
-  -webkit-clip-path: inset(0 100% 0 0);
-  opacity: 0;
-  will-change: clip-path, opacity;
+.vanakkam-sign-svg {
+  width: min(64vw, 236px);
+  height: auto;
+  overflow: visible;
+  display: block;
 }
 
-body.lang-ta .vanakkam-sign {
+body.lang-ta .vanakkam-sign-svg {
+  display: none;
+}
+
+.sig-glyph {
+  fill: #722e20;
+  fill-opacity: 0;
+  stroke: #722e20;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.scene-vanakkam.is-signing .sig-glyph {
+  animation:
+    sigGlyphStroke 0.34s cubic-bezier(0.35, 0.05, 0.25, 1) var(--dly, 0s) forwards,
+    sigGlyphFill 0.24s ease-out calc(var(--dly, 0s) + 0.14s) forwards;
+}
+
+.vanakkam-sign-ta {
+  display: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.28em;
   font-family: var(--font-display);
-  font-size: 0.98rem;
+  font-size: 1.02rem;
   font-weight: 700;
+  line-height: 1.32;
+  color: #722e20;
+  padding: 2px 6px;
+}
+
+body.lang-ta .vanakkam-sign-ta {
+  display: flex;
+  font-weight: 600;
+}
+
+.vanakkam-ta-word {
+  display: inline-block;
+  opacity: 0;
+  transform-origin: left bottom;
+  transform: translate3d(-4px, -3px, 0) scale(0.92) rotate(-2deg);
+}
+
+.vanakkam-ta-amp {
+  font-family: 'BrothersideSignature', var(--font-script);
+  font-size: 1.32rem;
+  color: #9e6520;
+}
+
+.scene-vanakkam.is-signing .vanakkam-ta-word {
+  animation: taWordWrite 0.34s cubic-bezier(0.22, 1, 0.36, 1) var(--wdly, 0s) forwards;
 }
 
 .vanakkam-sign-flourish {
-  width: 196px;
+  width: 210px;
   height: 16px;
   margin-top: -2px;
   overflow: visible;
@@ -2031,45 +2140,44 @@ body.lang-ta .vanakkam-sign {
   stroke-dashoffset: 380;
 }
 
-.vanakkam-pen-spark {
-  position: absolute;
-  top: 44%;
-  left: 4%;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fffdf4 15%, #e7bf67 60%, rgba(212, 168, 83, 0) 100%);
-  box-shadow: 0 0 10px 3px rgba(231, 191, 103, 0.85);
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-}
-
-.scene-vanakkam.is-signing .vanakkam-sign {
-  animation: signInkSweep 1.65s cubic-bezier(0.32, 0.04, 0.2, 1) 0.15s forwards;
-}
-
 .scene-vanakkam.is-signing .vanakkam-flourish-path {
-  animation: signFlourishDraw 0.95s cubic-bezier(0.25, 0.1, 0.25, 1) 1.35s forwards;
+  animation: signFlourishDraw 0.9s cubic-bezier(0.25, 0.1, 0.25, 1) 1.94s forwards;
 }
 
-.scene-vanakkam.is-signing .vanakkam-pen-spark {
-  animation: signPenGlide 1.65s cubic-bezier(0.32, 0.04, 0.2, 1) 0.15s forwards;
+body.lang-ta .scene-vanakkam.is-signing .vanakkam-flourish-path {
+  animation: signFlourishDraw 0.85s cubic-bezier(0.25, 0.1, 0.25, 1) 0.86s forwards;
 }
 
-@keyframes signInkSweep {
+@keyframes sigGlyphStroke {
   0% {
-    clip-path: inset(0 100% 0 0);
-    -webkit-clip-path: inset(0 100% 0 0);
-    opacity: 0.35;
-  }
-  15% {
-    opacity: 1;
+    stroke-dashoffset: 100;
   }
   100% {
-    clip-path: inset(0 0% 0 0);
-    -webkit-clip-path: inset(0 0% 0 0);
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sigGlyphFill {
+  0% {
+    fill-opacity: 0;
+  }
+  100% {
+    fill-opacity: 1;
+  }
+}
+
+@keyframes taWordWrite {
+  0% {
+    opacity: 0;
+    transform: translate3d(-4px, -4px, 0) scale(0.88) rotate(-3deg);
+  }
+  65% {
     opacity: 1;
+    transform: translate3d(1px, 0.5px, 0) scale(1.02) rotate(0.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
   }
 }
 
@@ -2079,32 +2187,6 @@ body.lang-ta .vanakkam-sign {
   }
   100% {
     stroke-dashoffset: 0;
-  }
-}
-
-@keyframes signPenGlide {
-  0% {
-    left: 6%;
-    top: 44%;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.7);
-  }
-  12% {
-    opacity: 0.95;
-    transform: translate(-50%, -50%) scale(1.1);
-  }
-  45% {
-    top: 38%;
-  }
-  75% {
-    top: 46%;
-    opacity: 0.85;
-  }
-  100% {
-    left: 95%;
-    top: 42%;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.4);
   }
 }
 
@@ -2160,7 +2242,7 @@ body.lang-ta .vanakkam-sign {
 
 .modal-title {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.48rem;
   font-weight: 600;
   color: #362211;
 }
@@ -2206,15 +2288,15 @@ body.lang-ta .vanakkam-sign {
 
 .sched-name {
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.14rem;
   font-weight: 600;
   color: #3b2412;
 }
 
 .sched-badge {
-  font-size: 0.7rem;
-  font-weight: 600;
-  padding: 2px 8px;
+  font-size: 0.78rem;
+  font-weight: 400;
+  padding: 2px 10px;
   border-radius: 999px;
   background: #f8edd4;
   color: #7d5316;
@@ -2222,7 +2304,8 @@ body.lang-ta .vanakkam-sign {
 
 .sched-meta {
   margin-top: 4px;
-  font-size: 0.82rem;
+  font-size: 0.92rem;
+  font-weight: 400;
   color: #66513d;
 }
 
@@ -2236,13 +2319,15 @@ body.lang-ta .vanakkam-sign {
 
 .venue-box h4 {
   font-family: var(--font-display);
-  font-size: 1.1rem;
+  font-size: 1.12rem;
+  font-weight: 600;
   color: #3b2412;
 }
 
 .venue-box p {
   margin-top: 4px;
-  font-size: 0.82rem;
+  font-size: 0.92rem;
+  font-weight: 400;
   line-height: 1.45;
   color: #5c4938;
 }
@@ -2260,8 +2345,8 @@ body.lang-ta .vanakkam-sign {
   gap: 6px;
   padding: 8px 14px;
   border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: 0.86rem;
+  font-weight: 400;
   text-decoration: none;
   cursor: pointer;
   border: 0;
@@ -2285,8 +2370,8 @@ body.lang-ta .vanakkam-sign {
 
 .form-field label {
   display: block;
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: 0.86rem;
+  font-weight: 400;
   color: #4d3929;
   margin-bottom: 5px;
 }
@@ -2301,7 +2386,8 @@ body.lang-ta .vanakkam-sign {
   background: #fff;
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 0.88rem;
+  font-size: 0.94rem;
+  font-weight: 400;
 }
 
 .check-group {
